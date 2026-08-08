@@ -1,0 +1,1128 @@
+```html
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GAME VERIFICATION</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    font-family: 'Noto Sans Sinhala', Arial, sans-serif;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at 50% 20%, #243c78 0%, #0a1025 45%, #020308 100%);
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+
+    width: 700px;
+    height: 700px;
+
+    border-radius: 50%;
+
+    background: rgba(0, 170, 255, 0.12);
+    filter: blur(100px);
+
+    animation: backgroundMove 8s infinite alternate ease-in-out;
+}
+
+@keyframes backgroundMove {
+    from {
+        transform: translate(-250px, -150px) scale(1);
+    }
+
+    to {
+        transform: translate(250px, 150px) scale(1.4);
+    }
+}
+
+/* =========================
+   FLOATING PARTICLES
+========================= */
+
+.particle {
+    position: fixed;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #5eeaff;
+
+    box-shadow: 0 0 10px #5eeaff;
+
+    pointer-events: none;
+
+    animation: particleMove linear infinite;
+}
+
+@keyframes particleMove {
+
+    0% {
+        transform: translateY(110vh) translateX(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-20vh) translateX(120px);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.card {
+    position: relative;
+
+    width: min(92%, 540px);
+
+    padding: 42px 32px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background: rgba(8, 13, 32, 0.84);
+
+    border: 1px solid rgba(90, 210, 255, 0.35);
+
+    backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.75),
+        inset 0 0 45px rgba(70,170,255,.06);
+
+    transform-style: preserve-3d;
+
+    animation: cardEnter 1s cubic-bezier(.17,.67,.3,1.3);
+}
+
+@keyframes cardEnter {
+
+    from {
+        opacity: 0;
+
+        transform:
+            perspective(1000px)
+            rotateX(30deg)
+            translateY(100px)
+            scale(.75);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            perspective(1000px)
+            rotateX(0)
+            translateY(0)
+            scale(1);
+    }
+}
+
+/* =========================
+   TITLE
+========================= */
+
+h1 {
+    font-family: Arial, sans-serif;
+
+    font-size: 36px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #5cecff,
+            #ffffff,
+            #9a70ff,
+            #5cecff
+        );
+
+    background-size: 300%;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    animation: titleGlow 4s linear infinite;
+}
+
+@keyframes titleGlow {
+
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 300%;
+    }
+}
+
+.subtitle {
+    color: #9ba9c7;
+
+    font-size: 14px;
+
+    margin-bottom: 30px;
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+.progress {
+    width: 100%;
+
+    height: 7px;
+
+    background: #151c31;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-bottom: 30px;
+}
+
+.progressBar {
+    height: 100%;
+
+    width: 25%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00d9ff,
+            #6b5cff,
+            #00d9ff
+        );
+
+    background-size: 200%;
+
+    box-shadow: 0 0 18px #00d9ff;
+
+    transition: width .6s ease;
+
+    animation: progressGlow 2s linear infinite;
+}
+
+@keyframes progressGlow {
+
+    from {
+        background-position: 0%;
+    }
+
+    to {
+        background-position: 200%;
+    }
+}
+
+/* =========================
+   QUESTIONS
+========================= */
+
+.question {
+    min-height: 135px;
+
+    animation: questionIn .5s ease;
+}
+
+@keyframes questionIn {
+
+    from {
+        opacity: 0;
+
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateX(0);
+    }
+}
+
+.question h2 {
+    font-size: 21px;
+
+    margin-bottom: 20px;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+input {
+    width: 100%;
+
+    padding: 16px 18px;
+
+    border-radius: 15px;
+
+    border: 1px solid #344467;
+
+    outline: none;
+
+    color: white;
+
+    background: rgba(0,0,0,.35);
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    transition: .3s;
+}
+
+input:focus {
+
+    border-color: #55e5ff;
+
+    box-shadow:
+        0 0 25px rgba(0,210,255,.25);
+
+    transform: scale(1.02);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+
+    margin-top: 22px;
+
+    padding: 15px 32px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087cff,
+            #7b45ff
+        );
+
+    box-shadow:
+        0 10px 25px rgba(50,100,255,.35),
+        inset 0 1px rgba(255,255,255,.3);
+
+    transition: .25s;
+}
+
+button:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.05);
+
+    box-shadow:
+        0 15px 40px rgba(50,130,255,.55),
+        0 0 30px rgba(80,150,255,.3);
+}
+
+button:active {
+
+    transform: scale(.92);
+}
+
+/* =========================
+   SCANNING
+========================= */
+
+.scan {
+
+    display: none;
+
+    margin-top: 20px;
+}
+
+.scanText {
+
+    color: #58e6ff;
+
+    font-family: monospace;
+
+    margin-bottom: 15px;
+
+    animation: blink .7s infinite alternate;
+}
+
+@keyframes blink {
+
+    from {
+        opacity: .4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.scanLine {
+
+    height: 5px;
+
+    width: 0%;
+
+    border-radius: 10px;
+
+    background: #43eaff;
+
+    box-shadow: 0 0 20px #43eaff;
+
+    animation: scan 2.5s forwards;
+}
+
+@keyframes scan {
+
+    to {
+        width: 100%;
+    }
+}
+
+/* =========================
+   PRANK SCREEN
+========================= */
+
+#prank {
+    display: none;
+}
+
+/* GOT YOU */
+
+.prankTitle {
+
+    font-family: Arial, sans-serif;
+
+    font-size: 52px;
+
+    font-weight: 900;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffde59,
+            #ff5c5c,
+            #ffde59
+        );
+
+    background-size: 250%;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    animation:
+        prankTitle 0.5s infinite alternate,
+        rainbowText 3s linear infinite;
+}
+
+@keyframes prankTitle {
+
+    from {
+        transform:
+            rotate(-3deg)
+            scale(1);
+    }
+
+    to {
+        transform:
+            rotate(3deg)
+            scale(1.08);
+    }
+}
+
+@keyframes rainbowText {
+
+    from {
+        background-position: 0%;
+    }
+
+    to {
+        background-position: 250%;
+    }
+}
+
+/* =========================
+   SINHALA PRANK TEXT
+========================= */
+
+.prankText {
+
+    margin-top: 18px;
+
+    font-size: 22px;
+
+    line-height: 2;
+
+    font-weight: 900;
+
+    color: white;
+
+    text-shadow:
+        0 0 8px rgba(80,220,255,.7),
+        0 0 25px rgba(80,150,255,.4);
+
+    animation: prankTextIn .8s cubic-bezier(.17,.67,.3,1.3);
+}
+
+@keyframes prankTextIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            perspective(500px)
+            rotateX(80deg)
+            scale(.4);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            perspective(500px)
+            rotateX(0)
+            scale(1);
+    }
+}
+
+/* =========================
+   PRANK IMAGE
+========================= */
+
+.prankImage {
+
+    display: block;
+
+    width: 200px;
+
+    height: 200px;
+
+    margin: 25px auto 10px;
+
+    object-fit: cover;
+
+    border-radius: 25px;
+
+    border: 3px solid #65e5ff;
+
+    box-shadow:
+        0 0 20px #00d9ff,
+        0 0 50px rgba(0,210,255,.5);
+
+    animation:
+        imageFloat 2s ease-in-out infinite,
+        imageGlow 2s alternate infinite;
+}
+
+@keyframes imageFloat {
+
+    0%,100% {
+
+        transform:
+            translateY(0)
+            rotate(-2deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-15px)
+            rotate(2deg);
+    }
+}
+
+@keyframes imageGlow {
+
+    from {
+
+        box-shadow:
+            0 0 15px #00d9ff;
+    }
+
+    to {
+
+        box-shadow:
+            0 0 45px #00d9ff,
+            0 0 80px rgba(80,100,255,.5);
+    }
+}
+
+.small {
+
+    font-family: Arial, sans-serif;
+
+    font-size: 12px;
+
+    color: #7784a3;
+
+    margin-top: 20px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px) {
+
+    .card {
+        padding: 32px 20px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .prankTitle {
+        font-size: 40px;
+    }
+
+    .prankText {
+        font-size: 18px;
+    }
+
+    .prankImage {
+        width: 160px;
+        height: 160px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     FLOATING PARTICLES
+========================= -->
+
+<script>
+
+for (let i = 0; i < 45; i++) {
+
+    const particle =
+        document.createElement("div");
+
+    particle.className =
+        "particle";
+
+    particle.style.left =
+        Math.random() * 100 + "%";
+
+    particle.style.animationDelay =
+        Math.random() * 7 + "s";
+
+    particle.style.animationDuration =
+        (4 + Math.random() * 7) + "s";
+
+    document.body.appendChild(particle);
+}
+
+</script>
+
+
+<!-- =========================
+     MAIN CARD
+========================= -->
+
+<div class="card">
+
+
+    <!-- =====================
+         QUIZ
+    ====================== -->
+
+    <div id="quiz">
+
+        <h1>
+            GAME VERIFICATION
+        </h1>
+
+        <p class="subtitle">
+            Player identity verification system
+        </p>
+
+
+        <!-- Progress -->
+
+        <div class="progress">
+
+            <div
+                class="progressBar"
+                id="progress">
+            </div>
+
+        </div>
+
+
+        <!-- Question -->
+
+        <div
+            class="question"
+            id="questionBox">
+
+            <h2 id="question">
+
+                ඔයාගේ ඇත්ත නම මොකක්ද?
+
+            </h2>
+
+
+            <input
+                id="answer"
+                type="text"
+                placeholder="ඔයාගේ නම මෙතන type කරන්න..."
+                autocomplete="off"
+            >
+
+
+            <button onclick="nextQuestion()">
+
+                CONTINUE →
+
+            </button>
+
+        </div>
+
+
+        <!-- Fake scan -->
+
+        <div
+            class="scan"
+            id="scan">
+
+            <div class="scanText">
+
+                ANALYZING PLAYER DATA...
+
+            </div>
+
+            <div class="scanLine"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================
+         FINAL PRANK
+    ====================== -->
+
+    <div id="prank">
+
+
+        <div class="prankTitle">
+
+            😂 GOT YOU!
+
+        </div>
+
+
+        <p class="prankText">
+
+             මෙතනට ආවද? 😂
+
+            <br>
+
+            ආයෙත්  අහු උනා! 🤣
+
+        </p>
+
+
+        <img
+            class="prankImage"
+            src="prank.jpg"
+            alt="Prank image"
+        >
+
+
+        <p class="small">
+
+            Verification complete •
+            You have been successfully pranked 😂
+
+        </p>
+
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+let step = 1;
+
+
+const questions = [
+
+    "ඔයාගේ ඇත්ත නම මොකක්ද?",
+
+    "ඔයාගේ Favourite Game එක මොකක්ද?",
+
+    "ඔයා Gaming Noob කෙනෙක්ද? 😈"
+
+];
+
+
+const placeholders = [
+
+    "ඔයාගේ නම මෙතන type කරන්න...",
+
+    "Minecraft / Free Fire / GTA...",
+
+    "ඔව් / නෑ..."
+
+];
+
+
+/* =========================
+   NEXT QUESTION
+========================= */
+
+function nextQuestion() {
+
+
+    const input =
+        document.getElementById("answer");
+
+
+    /* Don't allow empty answers */
+
+    if (input.value.trim() === "") {
+
+        input.animate(
+
+            [
+                {
+                    transform: "translateX(0)"
+                },
+
+                {
+                    transform: "translateX(-8px)"
+                },
+
+                {
+                    transform: "translateX(8px)"
+                },
+
+                {
+                    transform: "translateX(0)"
+                }
+
+            ],
+
+            {
+                duration: 250
+            }
+
+        );
+
+        return;
+    }
+
+
+    /* Third question → prank */
+
+    if (step >= 3) {
+
+        startPrank();
+
+        return;
+    }
+
+
+    step++;
+
+
+    const box =
+        document.getElementById("questionBox");
+
+
+    box.style.animation = "none";
+
+
+    setTimeout(() => {
+
+
+        document.getElementById("question")
+            .textContent =
+            questions[step - 1];
+
+
+        input.value = "";
+
+
+        input.placeholder =
+            placeholders[step - 1];
+
+
+        document.getElementById("progress")
+            .style.width =
+            (step / 4 * 100) + "%";
+
+
+        box.style.animation =
+            "questionIn .5s ease";
+
+
+    }, 100);
+
+}
+
+
+/* =========================
+   START PRANK
+========================= */
+
+function startPrank() {
+
+
+    document.getElementById("questionBox")
+        .style.display = "none";
+
+
+    document.getElementById("scan")
+        .style.display = "block";
+
+
+    setTimeout(() => {
+
+
+        document.getElementById("quiz")
+            .style.display = "none";
+
+
+        document.getElementById("prank")
+            .style.display = "block";
+
+
+        /* Screen shake */
+
+        document.body.animate(
+
+            [
+                {
+                    transform: "translate(0,0)"
+                },
+
+                {
+                    transform: "translate(-10px,5px)"
+                },
+
+                {
+                    transform: "translate(10px,-5px)"
+                },
+
+                {
+                    transform: "translate(-7px,-4px)"
+                },
+
+                {
+                    transform: "translate(7px,4px)"
+                },
+
+                {
+                    transform: "translate(0,0)"
+                }
+
+            ],
+
+            {
+                duration: 600
+            }
+
+        );
+
+
+        explosion();
+
+
+    }, 2600);
+
+}
+
+
+/* =========================
+   EXPLOSION
+========================= */
+
+function explosion() {
+
+
+    for (let i = 0; i < 90; i++) {
+
+
+        const particle =
+            document.createElement("div");
+
+
+        particle.style.position =
+            "fixed";
+
+
+        particle.style.left =
+            "50%";
+
+
+        particle.style.top =
+            "50%";
+
+
+        particle.style.width =
+            "8px";
+
+
+        particle.style.height =
+            "8px";
+
+
+        particle.style.borderRadius =
+            "50%";
+
+
+        particle.style.background =
+            `hsl(${Math.random() * 360},100%,65%)`;
+
+
+        particle.style.boxShadow =
+            "0 0 15px white";
+
+
+        particle.style.pointerEvents =
+            "none";
+
+
+        document.body.appendChild(
+            particle
+        );
+
+
+        const angle =
+            Math.random() *
+            Math.PI *
+            2;
+
+
+        const distance =
+            150 +
+            Math.random() *
+            600;
+
+
+        particle.animate(
+
+            [
+
+                {
+                    transform:
+                        "translate(-50%,-50%) scale(1)",
+
+                    opacity: 1
+                },
+
+                {
+
+                    transform:
+                        `translate(
+                            ${Math.cos(angle) * distance}px,
+                            ${Math.sin(angle) * distance}px
+                        )
+                        scale(0)`,
+
+                    opacity: 0
+
+                }
+
+            ],
+
+            {
+
+                duration:
+                    1200 +
+                    Math.random() * 500,
+
+                easing:
+                    "cubic-bezier(.1,.8,.2,1)"
+
+            }
+
+        );
+
+
+        setTimeout(() => {
+
+            particle.remove();
+
+        }, 1800);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```
